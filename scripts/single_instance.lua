@@ -9,6 +9,13 @@ local msg = require 'mp.msg'
 local opts = require 'mp.options'
 local utils = require 'mp.utils'
 
+-- 只支持 Windows：下面用 io.open 以写模式探测/写入命名管道，Windows 命名管道可以这样用；
+-- Linux 的 input-ipc-server 是 Unix domain socket，open(2) 对其返回 ENXIO，探测永远失败，
+-- 且 FILE* 无法写 socket（没有 connect），所以非 Windows 平台直接不启用本脚本。
+if package.config:sub(1, 1) ~= '\\' then
+    return
+end
+
 local o = {
     -- 管道名：同一时间只允许一个使用该名字的 mpv 实例
     pipe_name = 'mpv-kk-single',
