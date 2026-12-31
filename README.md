@@ -9,6 +9,7 @@ Windows 便携版 mpv（mpv-x86_64-v3，2026-11-10 git 构建）的个人配置�
 ```
 mpv.conf                     Windows 主配置（vo=gpu-next / d3d11va / d3d11 / display-resample / 自动播放列表 / 字幕匹配 / 截图 PNG / 低分辨率去色带 profile）
 custom-opts.conf             个人覆盖（script-opts-append：uosc 控制栏控件串，含增强状态灯按钮）
+deploy.cmd                   一键部署脚本（Windows）：从本仓库拉配置到 mpv 目录，自动备份旧配置并保留播放进度
 linux/mpv.conf               Linux 主配置（与根 mpv.conf 同源：不写 gpu-api、hwdec=auto-safe、thumbfast 走 PATH）
 input.conf                   鼠标、按键绑定与 uosc 菜单条目（#menu: 为菜单项，#menu-off: 仅隐藏菜单但保留命令）
 script-opts/
@@ -66,6 +67,15 @@ fonts/
 - 实测（RX 6650 XT，4K120 全屏，1080p24 片源）：SVP 60 / 120 可实时、0 丢帧；RIFE DML v4.6 turbo 只有约 0.37× 实时，所以默认一键模式用的是 SVP，RIFE 仅作备选。
 
 ## 用法
+
+### 一键部署（Windows）
+
+把 `deploy.cmd` 放到 `mpv.exe` 旁边双击即可：自动从本仓库拉取配置放进 `portable_config/`，旧的 `portable_config` 改名为 `portable_config.bak-时间戳` 备份，原来的 `watch_later` 播放进度与 `cache` 保留，部署完还会检查 VapourSynth 运行时是否就绪。
+
+- 脚本旁边没有 `mpv.exe` 时会提示把 mpv 文件夹拖进窗口；也可以 `deploy.cmd <mpv目录> [-y]` 直接指定（`-y` 跳过确认）。
+- 离线部署：先 `set MPV_CONFIG_SRC=<本地仓库目录>` 再运行。
+- 脚本存为 GBK 编码（中文 Windows 的 cmd 直接可读），修改时请保持 GBK/ANSI 与 CRLF 换行。
+- 中途失败会自动回滚；入库/拷入时会跳过 `.git`、`linux/`、`README.md`、`deploy.cmd` 本身。
 
 ### Windows 便携版
 
